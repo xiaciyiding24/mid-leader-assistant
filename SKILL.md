@@ -5,26 +5,7 @@ display_name: 中层领导工作助理
 display_name_en: Mid Leader Assistant
 description_zh: "中层领导日常工作助理：日志/日历/任务/员工/1对1/OKR/汇报 PPT/邮件/内容撰写/绩效/搜索/腾讯会议，v3.0 新增人员管理（人才盘点九宫格/离职预警/PIP）、跨部门协作、对上汇报与团队深度分析。v3.3 新增会前简报生成器、会议取消/删除工具、员工搜索扩展、5个内容模板与114个MCP工具。v3.4 新增发布前一致性校验；v3.5 将 DDL 文档改为代码生成、补强五类测试盲区并澄清零依赖模式边界。"
 description_en: "Daily work assistant for mid-level managers: journals, calendar, tasks, staff, 1-on-1s, OKR, reporting decks, email, writing, performance reviews, search and Tencent Meeting — plus people management (talent nine-box, attrition alerts, PIPs), cross-team collaboration, upward reporting and deep team analytics. v3.3 adds meeting brief generator, cancel/delete meeting tools, extended employee search, 5 content templates and 114 MCP tools. v3.4 adds a pre-release consistency gate; v3.5 generates schema docs from DDL, closes five test gaps and clarifies zero-dependency mode boundaries."
-description: >
-  中层领导日常工作助理。日志·日历·任务·员工·1对1·OKR·汇报PPT·邮件·内容撰写·绩效·搜索·腾讯会议。
-  v3.0 新增：人员管理（团建/培训/技能矩阵/人才盘点九宫格/离职预警/PIP）、跨部门协作（协作项目/请求工单/沟通话术库/利益相关方）、
-  对上汇报（述职报告/请示签报/年终总结/战略规划模板）、团队深度分析（负荷均衡/情绪趋势/协作网络/人效）、
-  matplotlib图表引擎+postcheck校验。
-  v3.1 修复：图表 PNG 默认输出到 tempdir（避免二进制文件上传被拒）。
-  v3.1.1 修复：SQLite 数据库 `leader_assistant.db` 默认输出到 tempdir（避免二进制文件上传被拒）。
-  v3.2 修复：备份列表/协作网络/情绪趋势/离职预警 4 处隐性 bug；work_logs 支持员工归属；Excel 导出默认 tempdir。
-  v3.3 新增：会前简报生成器（参会人画像+历史会议+关联任务+准备清单）；
-  会议取消/删除工具（同步关闭关联日历事件）；员工搜索扩展（工作内容/分组）；
-  5 个内容模板（项目复盘/招聘申请/会议取消/OKR双周更新/客户投诉）；
-  LogManager 支持 employee_id 过滤；scripts/utils.py 共享工具（路径解析/文件名安全）；
-  tencent_meetings 表新增 cancel_reason 列。
-  双模式：纯文本零依赖 + Python全功能（SQLite、Web仪表盘、114个MCP工具）。
-  腾讯会议全流程：会前简报→预定/取消会议→转写/云录制→会议纪要(MD/Word/PPT)→行动项自动建任务→分发→日历循环提醒。
-  字体双设置：PPT/Word/Excel/PDF 中文字体防方块乱码、Word 真表格、Excel 列宽+斑马纹+冻结、PDF CID字体。
-  触发："写周报""记录工作""添加日程""布置任务""生成汇报PPT""1对1谈话""设定OKR""团队汇总""绩效排名"
-  "预定腾讯会议""取消会议""会前准备""会议简报""会议纪要""转写""云录制""分发纪要""会后跟进"
-  "团建""培训""技能矩阵""人才盘点""离职风险""PIP""跨部门协作""述职报告""请示报告""年终总结"
-  "工作负荷""情绪趋势""协作网络""人效分析""生成图表""报告校验""项目复盘""招聘申请""OKR进度""客户投诉"。
+description: "中层领导日常工作助理：日志/日历/任务/员工/1对1/OKR/汇报 PPT/邮件/内容撰写/绩效/搜索/腾讯会议，v3.0 新增人员管理（人才盘点九宫格/离职预警/PIP）、跨部门协作、对上汇报与团队深度分析。v3.3 新增会前简报生成器、会议取消/删除工具、员工搜索扩展、5个内容模板与114个MCP工具。v3.4 新增发布前一致性校验；v3.5 将 DDL 文档改为代码生成、补强五类测试盲区并澄清零依赖模式边界。 触发：中层领导助理、中层管理、写周报、记录工作、添加日程、布置任务、生成汇报PPT、1对1谈话、设定OKR、团队汇总、绩效排名、预定腾讯会议、取消会议、会前准备、会议简报、会议纪要、转写、云录制、分发纪要、会后跟进、团建、培训、技能矩阵、人才盘点、离职风险、PIP、跨部门协作、述职报告、请示报告、年终总结、工作负荷、情绪趋势、协作网络、人效分析、生成图表、报告校验、项目复盘、招聘申请、OKR进度、客户投诉。"
 slug: mid-leader-assistant
 displayName: 中层领导工作助理 Mid-Leader Assistant
 author: 社区开发者

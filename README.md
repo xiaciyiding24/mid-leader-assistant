@@ -1,5 +1,17 @@
 # 中层领导工作助理 (Mid-Leader Assistant)
 
+<a id="top"></a>
+
+![封面：中层领导 工作助理 — Mid-Leader Assistant](assets/cover.png)
+
+> **中文** · 日志、任务、OKR、绩效、汇报与腾讯会议全流程，让团队管理有章可循。
+>
+> **English** · Daily work assistant for mid-level managers: logs, calendar, tasks, OKR, performance, reporting and Tencent Meeting, plus 114 MCP tools, talent nine-box and team analytics.
+
+**中文** · [English](#english)
+
+---
+
 > 为中层管理者提供一站式日常工作支持：日志·日历·任务·员工·1对1·OKR·汇报PPT·邮件·内容撰写·绩效·搜索·腾讯会议·会前简报
 
 ## 核心功能（20 项）
@@ -119,4 +131,6 @@ mid-leader-assistant/
 | v1.1.0 | 2026-06 | frontmatter 补齐；文档规范；MCP 版本号升级 |
 ## English
 
-**Mid-level manager's daily assistant (v3.0).** Journals, calendar, tasks, employees, 1-on-1s, OKRs, reporting decks, email, content writing, performance reviews and search, with Tencent Meeting integration. v3.0 adds people management (team building, training, skill matrix, talent 9-box, attrition alerts, PIPs), cross-team collaboration (projects, request tickets, playbook), upward reporting (review decks, proposals, year-end summaries, strategy templates) and deep team analytics (load balancing, sentiment trends, collaboration networks, efficiency).
+**Mid-level manager's daily assistant (v3.5).** Journals, calendar, tasks, employees, 1-on-1s, OKRs, reporting decks, email, content writing, performance reviews and search, with Tencent Meeting integration. v3.5 includes people management (team building, training, skill matrix, talent 9-box, attrition alerts, PIPs), cross-team collaboration (projects, request tickets, playbook), upward reporting (review decks, proposals, year-end summaries, strategy templates) and deep team analytics (load balancing, sentiment trends, collaboration networks, efficiency). Current v3.5 also adds 114 MCP tools, a pre-release consistency gate, DDL-generated schema docs and expanded tests.
+
+<p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>
