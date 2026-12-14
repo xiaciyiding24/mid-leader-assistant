@@ -1,0 +1,76 @@
+# 中层领导工作助理 — 上传/打包排除规则（原 .gitignore 重命名）
+# 避免被上传系统当隐藏文件拦截
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 测试/构建产物
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
+
+# Claude Code 本地配置
+.claude/
+
+# 运行时数据
+data/exports/
+data/sessions/
+data/uploads/
+
+# 环境/密钥
+.env
+.env.*
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.log
+*.tmp
+*.bak
+
+# Office 二进制文件（默认从 git 排除，但保留源文件 + 模板）
+*.docx
+*.doc
+*.pdf
+*.pptx
+*.xlsx
+*.xls
+
+# 数据库（运行时生成，不入库）
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+data/tencent_config.json  # 腾讯会议凭证
+
+# 报告/演示输出
+data/exports/
+data/presentations/
+data/reports/
+data/meetings/
+data/sessions/
+data/uploads/

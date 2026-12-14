@@ -1,0 +1,223 @@
+{% extends "layout.html" %}
+{% block title %}仪表盘 - 中层领导工作助理{% endblock %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h4 class="mb-1">📊 工作仪表盘</h4>
+        <small class="text-muted">{{ now.strftime('%Y年%m月%d日 %A') if now else '' }}</small>
+    </div>
+    <div>
+        <button class="btn btn-primary btn-sm" onclick="quickLog()"><i class="bi bi-plus"></i> 快速记日志</button>
+        <button class="btn btn-outline-primary btn-sm" onclick="quickTask()"><i class="bi bi-plus"></i> 快速建任务</button>
+    </div>
+</div>
+
+<!-- 统计卡片 -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-people"></i></div>
+                <div><div class="text-muted small">团队人数</div><div class="fs-4 fw-bold">{{ stats.employees }}</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-list-task"></i></div>
+                <div><div class="text-muted small">进行中任务</div><div class="fs-4 fw-bold">{{ stats.active_tasks }}</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-exclamation-triangle"></i></div>
+                <div><div class="text-muted small">逾期任务</div><div class="fs-4 fw-bold">{{ stats.overdue_tasks }}</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="bi bi-calendar-event"></i></div>
+                <div><div class="text-muted small">今日事件</div><div class="fs-4 fw-bold">{{ stats.today_events }}</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bar-chart me-2"></i>团队本周绩效</span>
+                <a href="/tasks" class="btn btn-sm btn-outline-primary">查看全部</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>姓名</th><th>总任务</th><th>已完成</th><th>进行中</th><th>逾期</th><th>完成率</th></tr></thead>
+                    <tbody>
+                    {% for m in team_summary %}
+                    {% if m.total_tasks > 0 %}
+                    <tr>
+                        <td><strong>{{ m.name }}</strong><br><small class="text-muted">{{ m.position or '' }}</small></td>
+                        <td>{{ m.total_tasks }}</td>
+                        <td><span class="text-success">{{ m.completed }}</span></td>
+                        <td><span class="text-primary">{{ m.in_progress }}</span></td>
+                        <td><span class="{% if m.overdue > 0 %}text-danger fw-bold{% else %}text-muted{% endif %}">{{ m.overdue }}</span></td>
+                        <td>
+                            <div class="progress" style="width:80px;height:6px;">
+                                <div class="progress-bar bg-success" style="width:{{ m.completion_rate }}%"></div>
+                            </div>
+                            <small>{{ m.completion_rate }}%</small>
+                        </td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                    {% if team_summary|selectattr('total_tasks', 'gt', 0)|list|length == 0 %}
+                    <tr><td colspan="6" class="text-center text-muted py-3">本周暂无任务数据</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-graph-up me-2"></i>近 8 周日志记录趋势</div>
+            <div class="card-body"><canvas id="weeklyChart" height="80"></canvas></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><i class="bi bi-journal-text me-2"></i>今日工作日志</div>
+            <div class="card-body">
+                {% if today_logs %}
+                {% for log in today_logs %}
+                <div class="d-flex gap-2 mb-2">
+                    <span class="badge bg-secondary">{{ log.category }}</span>
+                    <span>{{ log.content }}</span>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted mb-0">今天还没有记录日志</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-bell me-2"></i>近7天提醒</div>
+            <div class="list-group list-group-flush">
+                {% for r in reminders %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">{{ r.title }}</div>
+                        <small class="text-muted">{{ r.event_date }} {{ r.event_time or '' }}</small>
+                    </div>
+                    <span class="badge bg-{{ 'danger' if r.event_type == '紧急' else 'primary' }}">{{ r.event_type }}</span>
+                </div>
+                {% else %}
+                <div class="list-group-item text-muted">暂无提醒</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header text-danger"><i class="bi bi-exclamation-triangle me-2"></i>逾期任务</div>
+            <div class="list-group list-group-flush">
+                {% for t in overdue %}
+                <div class="list-group-item">
+                    <div class="fw-bold">{{ t.title }}</div>
+                    <small class="text-muted">负责人: {{ t.assignee_name or '未分配' }} | 截止: {{ t.deadline }}</small>
+                </div>
+                {% else %}
+                <div class="list-group-item text-success"><i class="bi bi-check-circle me-1"></i>没有逾期任务</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="logModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">快速记录日志</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <textarea id="logContent" class="form-control" rows="3" placeholder="记录今天的工作内容..."></textarea>
+            <select id="logCategory" class="form-select mt-2">
+                <option value="日常">日常</option><option value="会议">会议</option><option value="项目">项目</option><option value="汇报">汇报</option>
+            </select>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="submitLog()">保存</button></div>
+    </div></div>
+</div>
+
+<div class="modal fade" id="taskModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">快速创建任务</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <input id="taskTitle" class="form-control mb-2" placeholder="任务标题">
+            <textarea id="taskDesc" class="form-control mb-2" rows="2" placeholder="任务描述（可选）"></textarea>
+            <div class="row g-2">
+                <div class="col-6"><select id="taskAssignee" class="form-select">
+                    <option value="">选择负责人</option>
+                    {% for e in team_summary %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+                </select></div>
+                <div class="col-3"><select id="taskPriority" class="form-select">
+                    <option value="normal">普通</option><option value="high">高</option><option value="urgent">紧急</option><option value="low">低</option>
+                </select></div>
+                <div class="col-3"><input id="taskDeadline" type="date" class="form-control"></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="submitTask()">创建</button></div>
+    </div></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const weeklyData = {{ weekly_completion | tojson }};
+function quickLog() { new bootstrap.Modal(document.getElementById('logModal')).show(); }
+function quickTask() { new bootstrap.Modal(document.getElementById('taskModal')).show(); }
+async function submitLog() {
+    const content = document.getElementById('logContent').value;
+    if (!content) return showToast('请输入日志内容', 'warning');
+    await apiCall('/api/logs', 'POST', {content, category: document.getElementById('logCategory').value});
+    showToast('日志已保存'); location.reload();
+}
+async function submitTask() {
+    const title = document.getElementById('taskTitle').value;
+    if (!title) return showToast('请输入任务标题', 'warning');
+    await apiCall('/api/tasks', 'POST', {
+        title, description: document.getElementById('taskDesc').value,
+        assignee_id: document.getElementById('taskAssignee').value || null,
+        priority: document.getElementById('taskPriority').value,
+        deadline: document.getElementById('taskDeadline').value || null
+    });
+    showToast('任务已创建'); location.reload();
+}
+
+// 渲染图表
+if (weeklyData && weeklyData.length && document.getElementById('weeklyChart')) {
+    new Chart(document.getElementById('weeklyChart'), {
+        type: 'bar',
+        data: {
+            labels: weeklyData.map(d => d.label),
+            datasets: [{
+                label: '日志条数',
+                data: weeklyData.map(d => d.logs),
+                backgroundColor: 'rgba(13, 110, 253, 0.7)',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+</script>
+{% endblock %}

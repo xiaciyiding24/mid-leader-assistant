@@ -1,0 +1,158 @@
+{
+  "name": "mid-leader-assistant",
+  "version": "3.5.0",
+  "description": "公司中层领导专用日常工作助理 - 日志/日历/PPT/汇报/员工画像/任务追踪/工作汇总/1对1谈话记录/内容撰写助手/OKR目标管理/腾讯会议集成/会前简报生成器/发布前一致性校验。双模式：纯SKILL.md零依赖 + Python完整模式",
+  "author": "社区开发者",
+  "license": "MIT",
+  "tags": [
+    "中层领导",
+    "工作助理",
+    "日志管理",
+    "任务追踪",
+    "员工管理",
+    "PPT生成",
+    "汇报材料",
+    "1对1谈话",
+    "邮件处理",
+    "内容撰写",
+    "OKR目标管理",
+    "日历",
+    "MCP Server",
+    "Web UI",
+    "双模式",
+    "腾讯会议",
+    "会议纪要",
+    "会前简报",
+    "项目复盘",
+    "招聘申请"
+  ],
+  "createdAt": "2026-06-29",
+  "updatedAt": "2026-11-29",
+  "features": [
+    "20 大核心功能（v3.0新增：团建/培训/人才盘点/离职预警/PIP/跨部门协作/沟通话术/利益相关方/团队分析/图表引擎）",
+    "114 个 MCP 工具（v3.3 新增 7 个：会前简报/会议取消/会议删除/日志搜索/日志列表/日历更新/任务详情）",
+    "Web UI 可视化仪表盘（16 个页面路由：11 个独立模板 + 5 个内联页面，含 /meetings 腾讯会议页）",
+    "4 种 PPT 模板（商务/现代/简约/科技）",
+    "14 大类内容撰写模板（33 个子模板，v3.3新增项目复盘/招聘申请/会议取消/OKR双周更新/客户投诉5个） + 5 个任务模板",
+    "OKR/目标管理（关键结果追踪、进度自动计算、对齐视图）",
+    "腾讯会议集成（真实API+无凭证降级）：预定会议/转写纪要(Word/PPT)/分发/员工汇报/部门汇报/工作日历/定期提醒/会前简报生成器/会议取消",
+    "自我进化引擎（偏好学习/行为模式分析）",
+    "数据库备份/恢复 + Excel 导出 + 性能优化（47个索引、WAL模式）",
+    "零依赖版：仅 SKILL.md 即可运行（任意 Agent）",
+    "完整版：Flask + SQLite + python-pptx + python-docx + requests",
+    "v1.6: 文档默认 Markdown 输出（纯文本可上传分享），腾讯会议/汇报/PPT 全模块支持 fmt=md；测试 DB 与输出目录完全隔离",
+    "v3.2: 修复备份列表/协作网络/情绪趋势/离职预警4处隐性bug；work_logs 支持员工归属；Excel导出默认 tempdir；测试144->158",
+    "v3.3: 新增会前简报生成器（参会人画像+历史会议+关联任务+准备清单）；会议取消/删除工具（同步关闭关联日历事件）；员工搜索扩展到工作内容/分组；LogManager.get_logs 支持 employee_id 过滤；scripts/utils.py 共享工具模块（路径解析+文件名安全）；tencent_meetings 表新增 cancel_reason 列；测试158->188",
+    "v3.4: 新增 scripts/consistency.py 与 python cli.py consistency，对账版本链/MCP 工具/测试数/数据库表索引/Web页面/文档引用/交付卫生；修正 107->114 工具、158->188 测试、40->47 索引、11->16 页面；修正 draft_reply/schedule_meeting_reminder 等悬空工具名；requirements 补齐 matplotlib/numpy/reportlab/pytest；utils 真正统一 DB/图表/导出路径；修复 CLI 空参 None 与 seed 过期日期；PPT 枚举补 tech；工具目录与 data-schemas 补齐 v3.0/v3.3",
+    "v3.5: data-schemas 由 scripts/gen_schema_docs.py 从 DDL 生成（24 表全字段）；一致性闸扩到 16 项（changelog 去重/features 数字/DDL 文档同步/目录分节计数）；补 8 项测试盲区（六类图表/postcheck/seed/MID_LEADER_DB_DIR/init_db 幂等/DDL/changelog/目录）测试 197->205；修 add_mood_survey 隐藏参数、工具目录分节计数、重复 1.4.0 与 40 索引旧值；澄清 Mode A 仅约 11 类基础能力"
+  ],
+  "modules": {
+    "mcpServer": "mcp_server.py",
+    "webApp": "web_app.py",
+    "models": "scripts/models.py",
+    "utils": "scripts/utils.py",
+    "employeeManager": "scripts/employee_manager.py",
+    "taskManager": "scripts/task_manager.py",
+    "logManager": "scripts/log_manager.py",
+    "calendarManager": "scripts/calendar_manager.py",
+    "reportGenerator": "scripts/report_generator.py",
+    "pptGenerator": "scripts/ppt_generator.py",
+    "emailProcessor": "scripts/email_processor.py",
+    "evolutionEngine": "scripts/evolution.py",
+    "oneOnOne": "scripts/one_on_one.py",
+    "contentWriter": "scripts/content_writer.py",
+    "okrManager": "scripts/okr_manager.py",
+    "dashboard": "scripts/dashboard.py",
+    "searchEngine": "scripts/search_engine.py",
+    "tencentMeeting": "scripts/tencent_meeting.py",
+    "teamBuilding": "scripts/team_building.py",
+    "trainingManager": "scripts/training_manager.py",
+    "talentReview": "scripts/talent_review.py",
+    "turnoverAlert": "scripts/turnover_alert.py",
+    "pipManager": "scripts/pip_manager.py",
+    "collabManager": "scripts/collab_manager.py",
+    "communicationKit": "scripts/communication_kit.py",
+    "stakeholderManager": "scripts/stakeholder_manager.py",
+    "teamAnalytics": "scripts/team_analytics.py",
+    "chartEngine": "scripts/chart_engine.py",
+    "postcheck": "scripts/postcheck.py",
+    "consistency": "scripts/consistency.py",
+    "schemaDocs": "scripts/gen_schema_docs.py"
+  },
+  "entrypoints": {
+    "mcp": "mcp_server.py",
+    "web": "web_app.py"
+  },
+  "database": {
+    "type": "SQLite",
+    "path": "data/leader_assistant.db",
+    "tables": ["employees", "tasks", "task_dependencies", "work_logs", "calendar_events", "emails", "work_reports", "evolution_log", "one_on_one", "okrs", "key_results", "tencent_meetings", "meeting_distributions", "team_activities", "team_mood_surveys", "training_plans", "skill_matrix", "talent_reviews", "succession_plans", "pip_records", "collab_projects", "collab_requests", "communication_scripts", "stakeholders"],
+    "indexes": 47
+  },
+  "testCount": 205,
+  "slug": "mid-leader-assistant",
+  "displayName": "中层领导工作助理 Mid-Leader Assistant",
+  "skillhub": {
+    "category": "效率工具",
+    "trigger": ["管理", "领导", "工作", "汇报", "任务", "日志", "PPT", "OKR", "团队", "腾讯会议", "会议纪要", "会前简报"],
+    "tags": ["任务管理", "汇报生成", "1对1谈话", "OKR目标", "内容撰写", "双模式", "腾讯会议集成", "会议纪要", "会前简报"]
+  },
+  "references": ["references/mode-a-zero-dep.md", "references/mode-b-python.md", "references/templates-all.md", "references/data-schemas.md", "references/mcp-tools-catalog.md", "references/tencent-meeting.md"],
+  "changelog": [
+    {
+      "date": "2026-11-29",
+      "version": "3.5.0",
+      "summary": "字段级对账与盲区补齐：data-schemas.md 改由 scripts/gen_schema_docs.py 从 models.py DDL 生成，补齐 task_dependencies 与 8 处字段漂移，24 表逐表非空；一致性闸 12→16 项（changelog 版本唯一/_meta.features 当前态数字/DDL 文档同步/工具目录分节计数）；新增 8 项测试覆盖六类图表/postcheck/seed 相对日期/MID_LEADER_DB_DIR/init_db 幂等/DDL 同步/changelog 去重/目录计数，测试 197→205；修 add_mood_survey 隐藏 survey_type、会议工具注释 14→18、工具目录 4 处分节计数、_meta.json 重复 1.4.0 与 40 索引旧值；澄清 Mode A 仅覆盖约 11 类基础能力，其余需 Mode B。"
+    },
+    {
+      "date": "2026-11-29",
+      "version": "3.4.0",
+      "summary": "一致性治理与缺口补全：新增 scripts/consistency.py 与 python cli.py consistency，覆盖版本链(7处)/MCP 工具注册与目录/测试数/24表47索引/16页面/文档引用/依赖/交付卫生；修正过期声明（工具107→114、测试158→197、索引40→47、页面11→16、会议工具17→24）；修正悬空工具名 draft_reply→calendar_from_email、schedule_meeting_reminder→get_meeting_reminders；requirements 补齐 matplotlib/numpy/reportlab/pytest；models/chart_engine/export_manager 统一走 utils；修复 cli 空参输出 None、seed 过期日期、PPT 模板枚举补 tech；工具目录补 54 条、data-schemas 补 11 张 v3.0 表；static 样式表真实引用；新增 tests/test_v340_consistency.py"
+    },
+    {
+      "date": "2026-10-04",
+      "version": "3.3.0",
+      "summary": "功能增强版：1) 新增会前简报生成器 prepare_meeting_brief（参会人画像+历史会议+关联任务+准备清单）；2) 新增会议取消/删除工具（cancel_tencent_meeting 支持原因记录+同步关闭关联日历事件；delete_meeting 清理本地记录）；3) 员工搜索扩展到工作内容和分组；4) LogManager.get_logs 支持 employee_id 过滤（精确匹配+姓名降级，兼容旧数据）；5) 5 个新内容模板（项目复盘报告/招聘需求申请/会议取消通知/OKR双周进度更新/客户投诉回复）；6) 新增 scripts/utils.py 共享工具（路径解析+文件名安全），统一三个 tempdir 入口；7) tencent_meetings 表新增 cancel_reason 列；MCP工具107→114(+7)；内容模板28→33(+5)；测试158→188(+30)"
+    },
+    {
+      "date": "2026-08-18",
+      "version": "3.2.0",
+      "summary": "修复5处隐性bug：models.list_backups 缺失 datetime 导入必崩；team_analytics 协作网络 LEFT JOIN ON 1=1 笛卡尔积导致边计数虚高 N 倍；情绪趋势记录≤3条时 older_avg 误算为 0 导致假上升；离职预警日志活跃度误用全团队日志（work_logs 新增 employee_id 列+add_log 支持员工归属）；Excel 导出默认路径改 tempdir（支持 MID_LEADER_EXPORTS_DIR，与 DB/图表二进制隔离策略一致）；清理 export_manager 死代码；补齐版本同步（_meta/SKILL/mcp_server）；测试144->158"
+    },
+    {
+      "date": "2026-08-11",
+      "version": "3.1.1",
+      "summary": "补录：v3.1 图表 PNG 默认输出到 tempdir（支持 MID_LEADER_CHARTS_DIR）+ 入口脚本 sys.dont_write_bytecode + cli_clean_pyc.py 清理脚本；v3.1.1 SQLite 数据库默认路径改到 tempdir（支持 MID_LEADER_DB_DIR），避免二进制文件上传被拒"
+    },
+    {
+      "date": "2026-08-11",
+      "version": "3.0.0",
+      "summary": "全量增强：新增7大方向20个功能模块。人员管理强化（团建/培训/技能矩阵/人才盘点九宫格/继任计划/离职风险预警/PIP绩效改进）；跨部门协作（协作项目+RACI/协作请求工单/沟通话术库8个预置模板/利益相关方四象限）；对上汇报（述职/请示/签报/年终总结/年度规划/三年战略共14个新模板+汇报智能提炼）；团队深度分析（工作负荷均衡/情绪趋势/协作网络/人效排名）；报告生成升级（matplotlib图表引擎6类图表+postcheck校验脚本）；修复tencent_meeting字体乱码技术债；统一版本号3.0.0；MCP工具64→107(+35)；数据库13→24张表(+11)；content_writer模板14→28(+14)"
+    },
+    {
+      "date": "2026-07-19",
+      "version": "1.6.0",
+      "summary": "文档生成默认改为 Markdown 输出(.md 纯文本，可直接上传/分享，解决二进制 docx/pptx 无法上传问题)：腾讯会议纪要/员工汇报/部门汇报/报告导出/PPT 全模块支持 fmt=md；新增统一 generate_department_report 工具(旧 ppt/word 保留为包装)；DB 新增 minutes_md_path 列；测试治理：conftest.py 实现 DB 临时库+输出目录双重隔离，消除 data/ 污染；清理历史堆积测试文件；测试123->130"
+    },
+    {
+      "date": "2026-07-18",
+      "version": "1.5.0",
+      "summary": "新增腾讯会议集成（17个MCP工具）：自动预定会议、转写生成会议纪要(Word/PPT)、按部门领导要求分发(全员/指定/分组)、员工汇报文档、基于公司会议生成部门汇报PPT/Word、工作日历生成与定期提醒；真实API+无凭证降级双模式；新增 /meetings Web页面与文档下载；数据库新增 tencent_meetings/meeting_distributions 两表 + calendar_events 增强(meeting_id/repeat_rule/reminder_time)；测试98->123"
+    },
+    {
+      "date": "2026-07-07",
+      "version": "1.4.0",
+      "summary": "新增团队仪表盘(dashboard)、全局搜索(search_engine)、批量创建任务、任务依赖追踪(blocked_by)、员工绩效评分与排名；数据库schema升级；统一get_performance_score算法(EmployeeManager委托TaskManager)；修复get_blocked_tasks循环内DB连接与死代码导入、并发DB访问bug；SKILL.md补齐OKR第12大核心功能；移除report_generator未使用导入；MCP Server增加JSON解析错误日志；web_app团队排名API统一使用EmployeeManager；测试40->84"
+    },
+    {
+      "date": "2026-07-01",
+      "version": "1.2.0",
+      "summary": "新增OKR目标管理模块；增强报告生成（趋势对比、亮点识别）；扩展内容模板（OKR/项目管理/绩效评估 3大类5个模板）；数据库性能优化（12个索引）；修复SQL注入风险；新增DB上下文管理器"
+    },
+    {
+      "date": "2026-06-29",
+      "version": "1.1.0",
+      "summary": "SKILL.md 补齐 frontmatter（version/triggers/auto_trigger/author/license）；全文档去 emoji；新增 _meta.json 版本追踪；新增 .gitignore；MCP 版本号 1.0.0->1.1.0"
+    }
+  ]
+}
