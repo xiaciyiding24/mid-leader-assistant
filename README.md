@@ -12,6 +12,19 @@
 
 ---
 
+<!-- quickstart:start -->
+## ⚡ 30 秒上手
+
+1. **让 Agent 自己装（推荐）**：把本仓库链接发给支持 `SKILL.md` 的 Agent（Claude Code / Codex / WorkBuddy 等），然后说：
+
+   > 帮我安装这个 Skill：https://github.com/xiaciyiding24/mid-leader-assistant。阅读 SKILL.md 后，用 mid-leader-assistant 帮我整理今日团队日志并生成周报。
+
+2. **或者手动加载**：`git clone https://github.com/xiaciyiding24/mid-leader-assistant.git`，把仓库根目录（`SKILL.md` 所在处）放入你的 Agent Skills 目录。
+
+**环境**：Python · 完整模式依赖见 requirements.txt；也可只加载 SKILL.md · [English quick start ↓](#english) · [回到顶部 ↑](#top)
+<!-- quickstart:end -->
+
+---
 > 为中层管理者提供一站式日常工作支持：日志·日历·任务·员工·1对1·OKR·汇报PPT·邮件·内容撰写·绩效·搜索·腾讯会议·会前简报
 
 ## 核心功能（20 项）
