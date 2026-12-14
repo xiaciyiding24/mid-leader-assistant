@@ -117,3 +117,6 @@ mid-leader-assistant/
 | v1.3.0 | 2026-07 | 仪表盘、全局搜索、批量创建、任务依赖、绩效评分与排名 |
 | v1.2.0 | 2026-07 | OKR目标管理；报告增强；内容模板扩展；数据库性能优化 |
 | v1.1.0 | 2026-06 | frontmatter 补齐；文档规范；MCP 版本号升级 |
+## English
+
+**Mid-level manager's daily assistant (v3.0).** Journals, calendar, tasks, employees, 1-on-1s, OKRs, reporting decks, email, content writing, performance reviews and search, with Tencent Meeting integration. v3.0 adds people management (team building, training, skill matrix, talent 9-box, attrition alerts, PIPs), cross-team collaboration (projects, request tickets, playbook), upward reporting (review decks, proposals, year-end summaries, strategy templates) and deep team analytics (load balancing, sentiment trends, collaboration networks, efficiency).
