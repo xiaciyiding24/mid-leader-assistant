@@ -4,9 +4,9 @@
 
 ![封面：中层领导 工作助理 — Mid-Leader Assistant](assets/cover.png)
 
-> **中文** · 日志、任务、OKR、绩效、汇报与腾讯会议全流程，让团队管理有章可循。
+> **中文** · 中层领导助理：日志、任务、OKR、绩效、1 对 1、汇报 PPT 与邮件，人才九宫格、离职预警、PIP 与述职报告
 >
-> **English** · Daily work assistant for mid-level managers: logs, calendar, tasks, OKR, performance, reporting and Tencent Meeting, plus 114 MCP tools, talent nine-box and team analytics.
+> **English** · Mid-level manager assistant: journals, tasks, OKRs, performance, 1:1s, decks and email, plus talent nine-box, attrition alerts, PIPs and review reports
 
 **中文** · [English](#english)
 
