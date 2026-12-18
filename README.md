@@ -163,3 +163,11 @@ mid-leader-assistant/
 **Mid-level manager's daily assistant (v3.5).** Journals, calendar, tasks, employees, 1-on-1s, OKRs, reporting decks, email, content writing, performance reviews and search, with Tencent Meeting integration. v3.5 includes people management (team building, training, skill matrix, talent 9-box, attrition alerts, PIPs), cross-team collaboration (projects, request tickets, playbook), upward reporting (review decks, proposals, year-end summaries, strategy templates) and deep team analytics (load balancing, sentiment trends, collaboration networks, efficiency). Current v3.5 also adds 114 MCP tools, a pre-release consistency gate, DDL-generated schema docs and expanded tests.
 
 <p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>
+
+---
+
+## License / 许可
+
+MIT License © 2026 xiaciyiding24 · 可自由使用、复制、修改、合并、发布、分发、再许可及销售，须保留版权与许可声明。见 [LICENSE](LICENSE)。
+
+<p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>

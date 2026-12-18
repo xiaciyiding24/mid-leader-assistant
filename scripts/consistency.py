@@ -257,8 +257,12 @@ def check(root: Optional[Path] = None) -> Dict[str, Any]:
     for p in base.rglob("*"):
         if not p.is_file():
             continue
+        if ".git" in p.relative_to(base).parts:
+            continue  # 仓库自身的 Git 元数据不属于交付内容
         if p.suffix.lower() in BYCODE_EXTS and in_pytest:
             continue  # pytest 会话内被强制写入的字节码不算交付残留
+        if p.relative_to(base).as_posix() == "assets/cover.png":
+            continue  # 仓库封面图，不属于交付产物
         if p.suffix.lower() in BINARY_EXTS:
             bad.append(str(p.relative_to(base)))
         elif not p.suffix and not p.name.startswith(".") and p.name not in (

@@ -8,7 +8,7 @@ description_en: "Daily work assistant for mid-level managers: journals, calendar
 description: "中层领导日常工作助理：日志/日历/任务/员工/1对1/OKR/汇报 PPT/邮件/内容撰写/绩效/搜索/腾讯会议，v3.0 新增人员管理（人才盘点九宫格/离职预警/PIP）、跨部门协作、对上汇报与团队深度分析。v3.3 新增会前简报生成器、会议取消/删除工具、员工搜索扩展、5个内容模板与114个MCP工具。v3.4 新增发布前一致性校验；v3.5 将 DDL 文档改为代码生成、补强五类测试盲区并澄清零依赖模式边界。 触发：中层领导助理、中层管理、写周报、记录工作、添加日程、布置任务、生成汇报PPT、1对1谈话、设定OKR、团队汇总、绩效排名、预定腾讯会议、取消会议、会前准备、会议简报、会议纪要、转写、云录制、分发纪要、会后跟进、团建、培训、技能矩阵、人才盘点、离职风险、PIP、跨部门协作、述职报告、请示报告、年终总结、工作负荷、情绪趋势、协作网络、人效分析、生成图表、报告校验、项目复盘、招聘申请、OKR进度、客户投诉。"
 slug: mid-leader-assistant
 displayName: 中层领导工作助理 Mid-Leader Assistant
-author: 社区开发者
+author: "Skill of Me"
 license: MIT
 metadata:
   hermes:
@@ -17,6 +17,7 @@ metadata:
   xiaping_trigger: [管理, 领导, 工作, 汇报, 任务, 日志, PPT, OKR, 团队, 腾讯会议, 会议纪要, 会前准备, 取消会议, 会议提醒, 转写, 团建, 培训, 人才, 盘点, 述职, 请示, 协作, 话术, 离职, PIP, 负荷, 人效, 项目复盘, 招聘, 客户投诉]
   xiaping_category: [效率工具, 企业管理]
   xiaping_tags: [任务管理, 汇报生成, 1对1谈话, OKR目标, 内容撰写, 双模式, 腾讯会议集成, 会议纪要, 会前简报, 会议提醒, 人员培养, 技能矩阵, 人才九宫格, 跨部门协作, 沟通话术, 述职报告, 请示签报, 团队分析]
+allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 
 # 中层领导工作助理 (Mid-Leader Assistant) v3.5.0
